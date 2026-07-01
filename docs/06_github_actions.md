@@ -41,8 +41,9 @@ jobs:
 ## BEFORE YOU START. FOLLOW THESE STEPS to connect your account to an enterprise account (otherwise git actions won't work):
 1) Add your cornell email to your github account (do this by going to account → emails → add email)
 2) Verify your email, by clicking the verification link in your email.
-3) Follow the steps here: https://it.coecis.cornell.edu/github/
+3) Make sure you can access your enterprise account through cornell *(should be your netid). Follow the steps here: https://it.coecis.cornell.edu/github/
 4) If the links are hooking up with the wrong github account, submit a ticket to IT explaining you need to connect Cornell's github enterprise account with your personal github account (include username and email).
+5) Add your enterprise account's secret token to your personal repository (Follow the instructions here: https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-single-sign-on/about-authentication-with-single-sign-on)
 
 **Web:** go to the **Actions** tab → GitHub will suggest starter workflows based on your repo's language - pick one, or click **set up a workflow yourself** to start from a blank file. Editing and committing it (per `01_setup.md`) is all it takes to enable it.
 
