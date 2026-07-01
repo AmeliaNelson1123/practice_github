@@ -1,0 +1,136 @@
+# ============================================================================
+# Issue Template: Question / Help Needed
+# ============================================================================
+# Use this template when you are STUCK and need help - a command isn't
+# working, you don't understand a concept, or you're not sure what the next
+# step should be.
+#
+# This is the most common issue type during lab onboarding. There are no
+# "dumb questions" - if something is confusing, it probably means the docs
+# or exercises could be clearer, and your question helps improve them.
+#
+# See bug_report.yml for a full explanation of the YAML field types.
+# ============================================================================
+
+name: Question / Help Needed
+description: Stuck on something? Not sure how to proceed? Ask here.
+title: "[QUESTION] "
+labels: ["question"]
+assignees: []
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        No question is too small! Getting stuck is normal - the goal of this repo
+        is to build your confidence with GitHub, and every question you ask helps
+        us improve the materials.
+
+        **Quick tip:** the `docs/` folder has reference docs for each topic.
+        If you haven't checked there yet, it might have the answer!
+
+  # --------------------------------------------------------------------------
+  # Field 1: What are you trying to do?
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe your goal in plain language.
+      placeholder: |
+        e.g. "I'm trying to push my feature/alice branch to GitHub but I get
+        an error saying 'rejected - non-fast-forward'."
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 2: Which exercise or doc are you working on?
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: exercise
+    attributes:
+      label: Which exercise or doc is this related to?
+      options:
+        - Exercise 1 - Clone & Initialize
+        - Exercise 2 - First Commit
+        - Exercise 3 - Branches
+        - Exercise 4 - Pull Requests
+        - Exercise 5 - Merge Conflicts
+        - Exercise 6 - Squash vs. Merge
+        - Exercise 7 - .gitignore
+        - Exercise 8 - Files with Spaces
+        - Exercise 9 - Recovering Mistakes
+        - Exercise 10 - GitHub Actions
+        - Exercise 11 - Lab Website (Final Project)
+        - Exercise 12 - Bonus Challenges
+        - docs/01_setup.md
+        - docs/02_branches.md
+        - docs/03_commits.md
+        - docs/04_pull_requests.md
+        - docs/05_merging.md
+        - docs/06_github_actions.md
+        - docs/07_github_protection_policies.md
+        - docs/08_templates.md
+        - docs/09_good_git_habits.md
+        - Something else
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 3: What have you already tried?
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you already tried?
+      description: This helps us avoid suggesting things you've already done.
+      placeholder: |
+        e.g. "I ran `git push` and got an error. I Googled the error message
+        and tried `git pull` first but now I have a merge conflict I don't know
+        how to handle."
+    validations:
+      required: false
+
+  # --------------------------------------------------------------------------
+  # Field 4: Error message (if any)
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message (if any)
+      description: Paste the exact error output here - even if it looks confusing, it helps!
+      render: shell
+      placeholder: Paste terminal output or error message here
+    validations:
+      required: false
+
+  # --------------------------------------------------------------------------
+  # Field 5: How are you accessing GitHub?
+  # Helps us give the right instructions (terminal vs. web)
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Are you using the terminal or the GitHub web interface?
+      options:
+        - Terminal (command line)
+        - GitHub web interface (browser)
+        - Both
+        - Not sure
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 6: Is this blocking you?
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: Is this blocking your work?
+      options:
+        - "No - just curious"
+        - "A little - I can work around it for now"
+        - "Yes - I can't move forward without help"
+    validations:
+      required: true

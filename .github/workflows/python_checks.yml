@@ -1,0 +1,129 @@
+# ============================================================================
+# Workflow: Python Checks
+# ============================================================================
+# This workflow runs automatically on every Pull Request targeting `main`
+# and on every direct push to `main`. It acts as a gatekeeper: if any of
+# these checks fail, the PR cannot merge (assuming branch protection rules
+# are configured to require them - see docs/07_github_protection_policies.md).
+#
+# What it checks:
+#   1. Black  - code formatting (are spaces, line lengths, quotes consistent?)
+#   2. Ruff   - code linting (are there unused imports, bad practices, style issues?)
+#   3. pytest - unit tests (does the code actually work correctly?)
+#
+# Each check runs as a SEPARATE JOB so they all run in parallel and each
+# shows up as its own ✅/❌ on the PR page. This makes it easy to see at
+# a glance which check failed without reading a giant combined log.
+#
+# If a check fails:
+#   - Click "Details" next to the ❌ on the PR page
+#   - Read the error message - it usually tells you exactly what to fix
+#   - Fix it locally, commit, and push - the checks re-run automatically
+# ============================================================================
+
+name: Python Checks
+
+# TRIGGERS: when does this workflow run?
+on:
+  pull_request:
+    branches: [main]      # runs when a PR targets main
+  push:
+    branches: [main]      # also runs on direct pushes to main
+
+jobs:
+
+  # --------------------------------------------------------------------------
+  # Job 1: Formatting check (Black)
+  # --------------------------------------------------------------------------
+  # Black is an "opinionated" Python formatter - it enforces one consistent
+  # style with no configuration options. Running `black --check` does NOT
+  # change any files; it just reports whether they WOULD be changed.
+  #
+  # If this fails:
+  #   Run `black src/` locally - Black will fix the files for you.
+  #   Then `git add` and `git commit` the fixed files.
+  # --------------------------------------------------------------------------
+  format-check:
+    name: Check Formatting (Black)
+    runs-on: ubuntu-latest       # runs on a fresh Ubuntu virtual machine
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        # downloads the repo's files onto the virtual machine
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Black
+        run: pip install black
+
+      - name: Check formatting
+        run: black --check src/
+        # --check flag: report issues without modifying files
+        # If ANY file in src/ would be reformatted, this step fails
+
+  # --------------------------------------------------------------------------
+  # Job 2: Linting (Ruff)
+  # --------------------------------------------------------------------------
+  # Ruff is a fast Python linter. It catches things Black doesn't handle:
+  #   - Unused imports (E401)
+  #   - Undefined variables (F821)
+  #   - Missing whitespace (E225)
+  #   - And hundreds of other style/correctness rules
+  #
+  # If this fails:
+  #   Read the error - Ruff shows the file, line, and rule that failed.
+  #   Many issues can be auto-fixed: run `ruff check --fix src/` locally.
+  # --------------------------------------------------------------------------
+  lint:
+    name: Lint (Ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run linter
+        run: ruff check src/
+        # Reports all lint issues; fails if any are found
+
+  # --------------------------------------------------------------------------
+  # Job 3: Tests (pytest)
+  # --------------------------------------------------------------------------
+  # pytest discovers and runs all test files matching tests/test_*.py
+  # (or test_*.py anywhere in the project). Each test function starting
+  # with `test_` is run; if it raises an exception or assertion error, it fails.
+  #
+  # If this fails:
+  #   Read the output - pytest shows exactly which test failed, the line number,
+  #   the expected vs. actual values, and the full traceback.
+  # --------------------------------------------------------------------------
+  test:
+    name: Run Tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+        # installs black, ruff, and pytest (all listed in requirements.txt)
+
+      - name: Run tests
+        run: pytest --verbose
+        # --verbose shows each individual test name and pass/fail result
+        # without it, pytest only shows a summary dot (.) for pass, F for fail

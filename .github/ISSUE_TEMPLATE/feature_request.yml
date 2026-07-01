@@ -1,0 +1,107 @@
+# ============================================================================
+# Issue Template: Feature Request
+# ============================================================================
+# Use this template when you want to SUGGEST something new or improved -
+# a new exercise, a change to the docs, a new GitHub Actions workflow,
+# a better explanation of a concept, etc.
+#
+# See bug_report.yml for a full explanation of the YAML field types.
+# ============================================================================
+
+name: Feature Request
+description: Suggest an improvement, a new exercise, a better explanation, or anything that would make this repo more useful.
+title: "[FEATURE] "
+labels: ["enhancement"]
+assignees: []
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea to make this learning repo better? We'd love to hear it!
+
+        A good feature request describes **why** you want something, not just what -
+        that way we can figure out the best way to address the underlying need.
+
+  # --------------------------------------------------------------------------
+  # Field 1: What problem does this solve?
+  # Asking for the problem first (not the solution) helps understand intent.
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or gap does this address?
+      description: Describe what's frustrating, confusing, or missing right now.
+      placeholder: |
+        e.g. "The merge conflicts exercise (Exercise 5) doesn't explain what to do
+        when VS Code shows a conflict differently than the terminal example."
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 2: Proposed solution
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to see?
+      description: Describe the change you're imagining. Be as specific as you can.
+      placeholder: |
+        e.g. "Add a section to Exercise 5 showing a screenshot of VS Code's
+        built-in merge conflict UI and mapping each button to the equivalent
+        terminal command."
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 3: Category - what type of change is this?
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: category
+    attributes:
+      label: What kind of request is this?
+      options:
+        - New exercise
+        - Improve existing exercise
+        - New or updated docs
+        - New GitHub Actions workflow
+        - Better example files (data/, src/)
+        - README improvement
+        - Something else
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 4: Priority - how much does this matter to you?
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How important is this to your work?
+      options:
+        - Nice to have (low priority)
+        - Would help a lot (medium)
+        - Blocking me right now (high)
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 5: Alternatives considered
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Have you tried any workarounds?
+      description: If you found a partial solution or a workaround, describe it here.
+      placeholder: Optional - leave blank if not applicable.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this hasn't been requested yet.
+          required: true

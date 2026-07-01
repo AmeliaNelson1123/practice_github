@@ -1,0 +1,40 @@
+# ============================================================================
+# Issue Template Chooser Configuration
+# ============================================================================
+# This file controls what people see when they click "New Issue" on GitHub.
+# Without this file, GitHub just shows a list of your templates.
+# With this file, you can:
+#   - Disable "blank" issues (force people to use a template)
+#   - Add external links (e.g. docs, Slack, mailing list) alongside the templates
+#
+# FIELDS
+# ------
+# blank_issues_enabled: true   → allows a plain blank issue with no template
+# blank_issues_enabled: false  → forces use of one of the templates above
+#                               (good for keeping issues organized; can frustrate
+#                               people who don't fit any template)
+#
+# contact_links: → adds clickable links at the bottom of the template chooser.
+#   name:  the button label
+#   url:   where it goes (external URL)
+#   about: one-line description shown under the button
+# ============================================================================
+
+blank_issues_enabled: true
+# Set to false if you want to require all issues to use a template.
+# For a learning/onboarding repo, `true` is friendlier - people can always
+# ask a free-form question without feeling like they need to fill a form.
+
+contact_links:
+  - name: Read the docs first
+    url: https://github.com/YOUR-ORG/practice_github/tree/main/docs
+    about: Check the reference docs - the answer to common questions is often there.
+  # Replace YOUR-ORG above with your actual GitHub organization or username.
+
+  # Uncomment and fill in any of the following if they apply to your lab:
+  # - name: Lab Slack
+  #   url: https://your-lab-slack.slack.com
+  #   about: Ask in the #github-help channel for quick questions.
+  # - name: Lab mailing list
+  #   url: mailto:lab-help@yourlab.edu
+  #   about: Email the lab list for longer discussions.

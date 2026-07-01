@@ -1,0 +1,250 @@
+# This is a .gitattributes file
+#
+# A .gitattributes file tells Git how to handle specific types of files.
+# The most common use in a research lab is fixing "line ending" problems that
+# make files look changed on Windows vs Mac/Linux even when the content hasn't changed.
+# It can also mark files as binary, control how diffs are shown, and tell GitHub
+# which language to count for the repo's stats bar.
+#
+# Parts:
+# 1) Comments
+# 2) How .gitattributes Works (Pattern Matching)
+# 3) Line Ending Normalization
+# 4) Text vs. Binary Files
+# 5) Diff Behavior
+# 6) GitHub Linguist Overrides (Language Stats)
+# 7) Export-Ignore (git archive)
+# 8) Merge Strategy Overrides
+
+
+###################################################################################
+### Comments ######################################################################
+###################################################################################
+
+# Just like .gitignore, lines starting with # are comments and are ignored by Git.
+# Use them to explain why a rule exists - future you will thank you.
+
+
+###################################################################################
+### How .gitattributes Works (Pattern Matching) ###################################
+###################################################################################
+
+# Each line in .gitattributes has this format:
+#   <pattern>   <attribute>=<value>   [<attribute>=<value> ...]
+#
+# Patterns work the same way as .gitignore:
+#   *         matches any file anywhere in the repo
+#   *.csv     matches any file ending in .csv
+#   src/*.py  matches .py files directly inside src/ (not subfolders)
+#   src/**    matches everything inside src/, including subfolders
+#   /data/    matches the data/ folder at the root of the repo only
+#
+# Multiple attributes can be set on the same line, separated by spaces:
+#   *.png   binary   diff=exif
+#
+# The order matters: later rules override earlier ones for the same file.
+# So it is safe to set a broad rule first (like * text=auto) and then
+# narrow exceptions below it.
+
+
+###################################################################################
+### Line Ending Normalization #####################################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# Mac and Linux end every line of a text file with a single LF character (\n).
+# Windows ends lines with CRLF (\r\n) - two characters instead of one.
+#
+# If your team uses mixed operating systems and this is not handled, Git may
+# think EVERY line of a file changed when someone on Windows opens and saves it,
+# even if they did not type a single thing. This creates noisy diffs and
+# unnecessary merge conflicts.
+#
+# THE STANDARD FIX
+# ----------------
+# Set text=auto on all files (*). This tells Git to:
+#   - Normalize line endings to LF when storing files in the repository
+#   - Convert to the platform's native endings when checking files out locally
+# This is safe for any text file and is the recommended starting point.
+
+*   text=auto
+
+# You can also be EXPLICIT about specific file types.
+# Use eol=lf to always store and check out with LF line endings:
+*.py    text eol=lf
+*.R     text eol=lf
+*.Rmd   text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.csv   text eol=lf
+*.tsv   text eol=lf
+*.txt   text eol=lf
+*.sh    text eol=lf
+
+# Use eol=crlf for files that MUST have Windows line endings to work correctly.
+# Windows batch files break if they have LF-only endings:
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+
+###################################################################################
+### Text vs. Binary Files #########################################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# Git tries to show you a line-by-line diff of every file it tracks.
+# For a text file, this is useful: you can see exactly which lines changed.
+# For a binary file (image, PDF, Excel workbook), the "diff" is meaningless noise
+# because the file is stored as raw bytes, not readable lines.
+#
+# Marking a file as `binary` tells Git two things:
+#   1) Do NOT show a text diff for this file (just say "binary files differ")
+#   2) Never modify the bytes of this file (no line ending conversion)
+#
+# NOTE: `binary` is shorthand for setting both `text=false` AND `diff=false`.
+#
+# The rule of thumb:
+#   If you can open it in a plain text editor and read it → text
+#   If it looks like gibberish in a text editor → binary
+
+# Images (always binary)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.tiff  binary
+*.ico   binary
+*.webp  binary
+
+# SVG is an exception - it is actually XML text, not a binary image
+*.svg   text eol=lf
+
+# Microsoft Office files (always binary)
+*.xlsx  binary
+*.xls   binary
+*.xlsm  binary
+*.docx  binary
+*.pptx  binary
+
+# PDF files (binary, even though they can contain readable text)
+*.pdf   binary
+
+# Compressed / archive files (always binary)
+*.zip   binary
+*.tar   binary
+*.gz    binary
+*.bz2   binary
+
+# Python compiled files (binary - these should also be in .gitignore)
+*.pyc   binary
+*.pyo   binary
+
+# R binary data formats (binary - also typically in .gitignore)
+*.pkl   binary
+*.rds   binary
+*.RData binary
+
+# Scientific data formats (binary)
+*.h5    binary
+*.hdf5  binary
+*.nc    binary
+
+
+###################################################################################
+### Diff Behavior #################################################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# Even when a file is tracked as text, you can customize HOW the diff is displayed.
+# Git supports custom "diff drivers" for specific file types.
+
+# Jupyter Notebooks (.ipynb) are JSON text files, but they often contain
+# huge base64-encoded image outputs embedded inside them. Marking them as text
+# prevents line ending mangling; if you want cleaner diffs, look into
+# `nbstripout` (strips output before committing) or `nbdime` (notebook-aware diff).
+*.ipynb text
+
+# For Word documents, Git can show a human-readable text diff if you have
+# LibreOffice or `docx2txt` installed (instead of just "binary files differ"):
+# *.docx diff=word    # uncomment to enable (requires extra setup)
+
+
+###################################################################################
+### GitHub Linguist Overrides (Language Stats) ####################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# GitHub scans your repo and shows a colored bar with the percentage of each
+# programming language (e.g., "Python 72%, R 18%, Markdown 10%").
+# Sometimes that bar is misleading:
+#   - Documentation files in Markdown inflate the % even though they are not code
+#   - Auto-generated files (build output, lock files) skew the stats
+#   - Copied vendor/dependency code is counted as if you wrote it
+#
+# These attributes let you correct the language stats without deleting files.
+# The files are still tracked - they just do not count toward the language bar.
+
+# Mark the docs/ folder as documentation (won't count toward language %)
+docs/           linguist-documentation=true
+*.md            linguist-documentation=true
+
+# Mark auto-generated files so they don't skew language stats
+# (uncomment the lines below if they apply to your project)
+# requirements.txt  linguist-generated=true
+# *.lock            linguist-generated=true
+
+# Mark copied/vendored code that you did not write yourself
+# (uncomment if you have a vendor/ or lib/ folder with third-party code)
+# vendor/         linguist-vendored=true
+
+# Override the language GitHub detects for a specific file extension
+# (useful if GitHub misidentifies .Rmd files or custom extensions)
+# *.Rmd           linguist-language=R   # uncomment if needed
+
+
+###################################################################################
+### Export-Ignore (git archive) ###################################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# `git archive` packages your repo into a zip or tarball (GitHub uses this when
+# someone clicks "Download ZIP"). By default, every tracked file is included.
+#
+# Files marked `export-ignore` are EXCLUDED from the archive even if they are
+# tracked by Git. This is useful for keeping CI config, test data, and
+# developer-only tooling out of a "release" zip that end users would download.
+
+.github/            export-ignore
+.gitattributes      export-ignore
+.gitignore          export-ignore
+excercises/         export-ignore
+
+
+###################################################################################
+### Merge Strategy Overrides ######################################################
+###################################################################################
+
+# WHY THIS MATTERS
+# ----------------
+# By default, Git tries to auto-merge conflicting changes line by line.
+# For some files, auto-merging is dangerous - you would rather see a conflict
+# and resolve it manually than have Git silently combine incompatible versions.
+#
+# merge=ours  means: when there is a conflict, always keep OUR version.
+# This is useful for files like auto-generated lock files where one branch
+# "owns" the authoritative version and the other branch's version should lose.
+#
+# Example use cases:
+#   package-lock.json  - always take main's version after merging
+#   poetry.lock        - same, for Poetry-managed Python projects
+#
+# Uncomment the lines below if these patterns apply to your project:
+# package-lock.json   merge=ours
+# poetry.lock         merge=ours

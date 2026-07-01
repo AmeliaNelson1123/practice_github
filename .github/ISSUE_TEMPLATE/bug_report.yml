@@ -1,0 +1,159 @@
+# ============================================================================
+# Issue Template: Bug Report
+# ============================================================================
+# This is a GitHub Issue Form - when someone clicks "New Issue" on the
+# repository, GitHub shows them this form instead of a blank text box.
+# They fill in the structured fields, and GitHub creates a nicely formatted
+# issue from their answers.
+#
+# FORMAT REFERENCE
+# ----------------
+# Each entry under `body:` is one form field. Types available:
+#   markdown   - static text / headers / instructions (not a user input)
+#   input      - single-line text field
+#   textarea   - multi-line text box
+#   dropdown   - pick one option from a list
+#   checkboxes - one or more checkboxes
+#
+# `validations: required: true` means the user CANNOT submit without filling in that field.
+# `placeholder:` shows faded hint text inside the field before the user types.
+# `value:` pre-fills the field with a starting template the user can edit.
+#
+# LABELS
+# ------
+# The `labels:` field auto-applies labels to every issue created from this
+# template. The label must ALREADY EXIST in the repo's Settings → Labels
+# before it will be applied. Create it there first.
+# ============================================================================
+
+name: Bug Report
+description: Something isn't working the way it should. Code broken, CI failing, command erroring, etc.
+title: "[BUG] "
+labels: ["bug"]
+assignees: []   # list GitHub usernames here to auto-assign, e.g. [renata, alice]
+
+body:
+
+  # --------------------------------------------------------------------------
+  # Intro block - static markdown text shown at the top of the form.
+  # Use this to give instructions before the user starts filling in fields.
+  # --------------------------------------------------------------------------
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug report! The more detail you provide, the faster we can help.
+
+        **Before submitting:** check if a similar issue is already open, and check
+        the [docs/](../../docs/) folder - the answer might already be there.
+
+  # --------------------------------------------------------------------------
+  # Field 1: Short description of the bug
+  # `input` = single line text. Good for concise answers.
+  # --------------------------------------------------------------------------
+  - type: input
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: One sentence describing the problem.
+      placeholder: "e.g. Running `pytest` fails with ImportError even though pytest is installed"
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 2: Steps to reproduce
+  # `textarea` = multi-line text. Good for lists, code snippets, or anything
+  # that needs multiple lines. `value:` pre-fills a template for the user.
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Walk us through exactly what you did so we can reproduce it.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 3: Expected vs. actual behavior
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: expected-vs-actual
+    attributes:
+      label: What did you expect to happen vs. what actually happened?
+      placeholder: |
+        Expected: pytest runs and all tests pass
+        Actual: ImportError: No module named 'src'
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 4: Error message paste
+  # --------------------------------------------------------------------------
+  - type: textarea
+    id: error-message
+    attributes:
+      label: Full error message (if any)
+      description: Paste the complete error output here. This helps a lot!
+      render: shell
+      # `render: shell` displays the content in a monospace code block
+      placeholder: Paste the error output here
+    validations:
+      required: false
+
+  # --------------------------------------------------------------------------
+  # Field 5: Dropdown - where is the problem happening?
+  # `dropdown` = pick one from a list. Good when there's a fixed set of choices.
+  # --------------------------------------------------------------------------
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      description: Which part of the repo is involved?
+      options:
+        - GitHub Actions / CI workflow
+        - Python code (src/)
+        - Tests (tests/)
+        - Exercise instructions (excercises/)
+        - Documentation (docs/)
+        - .gitignore / .gitattributes
+        - Something else
+    validations:
+      required: true
+
+  # --------------------------------------------------------------------------
+  # Field 6: Environment info
+  # --------------------------------------------------------------------------
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g. macOS 14.5, Windows 11, Ubuntu 22.04"
+    validations:
+      required: false
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Run `python --version` to check.
+      placeholder: "e.g. Python 3.11.4"
+    validations:
+      required: false
+
+  # --------------------------------------------------------------------------
+  # Field 7: Checkboxes - confirmation checklist
+  # `checkboxes` = list of boxes the user must check before submitting.
+  # `required: true` on a checkbox means it MUST be checked to submit.
+  # --------------------------------------------------------------------------
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched for existing issues and this hasn't been reported yet.
+          required: true
+        - label: I included the full error message above (if there was one).
+          required: false

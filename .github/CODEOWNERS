@@ -1,0 +1,16 @@
+# CODEOWNERS - Automatic review assignments
+#
+# Format: <path pattern>   <GitHub username(s)>
+# Owners are automatically added as required reviewers for PRs
+# that touch the matching files.
+#
+# Replace @renata with your lab lead's actual GitHub username.
+
+# Lab lead reviews all changes
+*                              @renata
+
+# Lab lead must approve any changes to the website folder
+/lab_website_bio_image/        @renata
+
+# Lab lead must approve workflow changes
+/.github/workflows/            @renata

@@ -1,0 +1,52 @@
+# This is a .gitignore file
+
+# A .gitignore file is used when you want to have github "ignore" files within your repository
+# Here is an introduction to how to use it!
+# Parts
+# 1) Comments
+# 2) How to Ignore Individual Files/Folders
+# 3) How to Use Patterns to Ignore Files/Folders
+
+###################################################################################
+### Comments ##################################################################
+###################################################################################
+
+# If you start a line with a hashtag, it is considered a comment, and will be ignored
+# (So, it's ignored in a file to ignore things, haha)
+
+###################################################################################
+### How to Ignore Files/Folders ###################################################
+###################################################################################
+
+# To reference a specific file in .gitignore, name the relative file location, file, and file extension
+# For example,
+# (UNCOMMENT THE LINE BELOW BY REMOVING THE `#`)
+# data/file_to_ignore.py
+
+# NOTE: the file does not have to exist yet to be mentioned
+# For example,
+# (UNCOMMENT THE LINE BELOW BY REMOVING THE `#`)
+# data/file_that_does_not_exist.py
+
+# You can ignore all the files to ignore
+# (UNCOMMENT THE LINE BELOW BY REMOVING THE `#`)
+# data/files_to_ignore
+
+###################################################################################
+### Use Patterns to Ignore ########################################################
+###################################################################################
+
+# You can use just file locations/names, 
+# BUT there is a danger, if there are two files with the same name, but different extensions, they will both be ignored
+# (UNCOMMENT THE LINE BELOW BY REMOVING THE `#`)
+# data/same_name_ignore
+# This ignores 'data/same_name_ignore.csv' AND 'data/same_name_ignore.txt'
+
+# A '*' is another way to say ALL files, etc.
+# Therefore, it is 
+
+# To ignore all files with a specific file extension, use this: (UNCOMMENT THE LINE BELOW BY REMOVING THE `#`)
+# *.jpeg
+# This ignores all jpeg files! You can do this with powerpoint, text, R studio files, python files, jupyter notebook files, etc.
+
+# To ignore all files that have the phrase 'ignore' in them, use the 
