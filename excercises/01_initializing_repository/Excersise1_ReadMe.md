@@ -75,7 +75,7 @@ git status
 git commit -m "Initial commit"
 ```
 
-### Fun extra notes:
+### Part 4 - connecting your new repository to github:
 To connect it to a new GitHub repository:
 1. On GitHub: click **+** → **New repository** → give it a name → **do not** add README/gitignore (keep it empty) → **Create repository**.
 2. Copy the URL it shows you, then back in the terminal:
